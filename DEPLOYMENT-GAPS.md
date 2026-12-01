@@ -181,3 +181,12 @@ verified in production and dev. These items remain before or just after launch:
   living and working space, Islamabad" wording, and shows the start per role.
   The posting does not mention US hours; the shared Hours fact still says
   "with US hours when needed".
+
+- **Done. No open roles.** The AI Video Producer posting is archived in
+  `content/landing/careers-archive.ts` with restore steps, and the hero button now
+  reads "Get in touch". The Careers section stays and says there are no open
+  positions, with a "Introduce yourself" mailto to careers@rumiq.ai (confirm the
+  owner wants speculative applications). It shows the role list again as soon as
+  `landing.careers.roles` has an entry. `/careers/ai-video-producer` returns 404; no
+  JobPosting nodes or role URLs are published. The role page, route and
+  `CareersRoles` are kept for the future CMS.

@@ -135,159 +135,23 @@ export type RoleDetail = {
   };
 };
 
-export const roleDetails: Record<string, RoleDetail> = {
-  'ai-video-producer': {
-    pitch:
-      'You will take ideas from concept to finished cut, with traditional production craft and AI video tools, and own our video and motion content for social media, ads, LinkedIn, YouTube and presentations.',
-    opportunity: {
-      eyebrow: 'The opportunity',
-      headline: 'Own video from idea to final cut.',
-      intro:
-        'You will not just edit someone else’s footage. You take the idea all the way to the finished cut, and you choose the right tool for each story.',
-      points: [
-        {
-          icon: 'layers',
-          title: 'Idea to final cut.',
-          body: 'Concept, storyboard, AI generation, finishing and edit, all in your hands.',
-        },
-        {
-          icon: 'wand',
-          title: 'The latest AI tools.',
-          body: 'Work hands-on every day with the newest AI image, video and avatar tools.',
-        },
-        {
-          icon: 'handshake',
-          title: 'Direct access.',
-          body: 'You work directly with our CEO and a small team, with real ownership of everything you make.',
-        },
-        {
-          icon: 'trending-up',
-          title: 'Systems building.',
-          body: 'Early video producers set the production standard of Rumiq and our clients. What you build now may become how future clients’ videos are made.',
-        },
-      ],
-    },
-    work: {
-      headline: 'What you’ll work on, for each client.',
-      intro: 'Video and motion. Our developers handle UI and web design.',
-    },
-    pipeline: {
-      eyebrow: 'How we make videos',
-      headline: 'The pipeline you will run.',
-      intro: 'A hybrid of production craft and AI tools, from first idea to final delivery.',
-      steps: [
-        {
-          title: 'Concept and storyboard.',
-          body: 'Develop the idea with the team, draft the script (AI tools help), and storyboard each shot, including which aspect ratios you need.',
-        },
-        {
-          title: 'Product reference images.',
-          body: 'Build clean, accurate reference images of the product or location in Photoshop, and basic 3D such as Cinema 4D or Blender where useful. These keep the product consistent when AI generates around it.',
-        },
-        {
-          title: 'AI still images.',
-          body: 'Generate on-brand stills with AI image tools such as Nano Banana (Google Gemini) or ChatGPT image generation, using the reference images as input.',
-        },
-        {
-          title: 'Image-to-video.',
-          body: 'Animate the stills in AI video tools such as Kling, Runway, Veo or Higgsfield.',
-        },
-        {
-          title: 'Repair and finishing.',
-          body: 'In After Effects, fix AI artifacts and add text, titles, logos and motion graphics.',
-        },
-        {
-          title: 'Edit and assemble.',
-          body: 'In Premiere Pro (or DaVinci Resolve), combine AI shots with live and stock footage, add voiceover (human or AI), music and sound design, then cut versions for each platform and for presentations.',
-        },
-        {
-          title: 'Quality control.',
-          body: 'Check every piece for accuracy and brand consistency before it goes out, while juggling several projects against deadlines.',
-        },
-      ],
-      note: 'Not everything we make is fully AI-generated. Many videos feature real people, filmed footage and human voiceovers, which you edit and enhance with AI tools. We also make presenter-style videos with AI avatars in HeyGen. The right tool depends on the story, and part of your job is choosing it.',
-      standardsTitle: 'Our production standards',
-      standards: [
-        {
-          title: 'Product bible first.',
-          body: 'Create 5–10 clean, consistently lit reference images of each product or location. Every AI generation starts from these.',
-        },
-        {
-          title: 'Stills first, then animate.',
-          body: 'Image-to-video gives far more control than text-to-video and wastes fewer credits.',
-        },
-        {
-          title: 'Short shots.',
-          body: 'AI quality drops in long clips, so keep shots to 5–10 seconds and stitch them together in the edit.',
-        },
-        {
-          title: 'Prompts in a fixed order.',
-          body: 'Subject, action, camera move, lighting, style, mood. Generate 3–4 variants of each shot and keep the best.',
-        },
-        {
-          title: 'No AI-rendered logos or on-screen text.',
-          body: 'AI garbles them. All text and logos are added in After Effects.',
-        },
-        {
-          title: 'Plan for every format.',
-          body: 'Deliver 9:16, 1:1 and 16:9 versions, and burn in captions, since most social video is watched on mute.',
-        },
-        {
-          title: 'One look, one voice.',
-          body: 'Use one color grade (LUT) and one voice across a series, so it feels like a single brand.',
-        },
-      ],
-    },
-    people: {
-      eyebrow: 'Who we want',
-      headline: 'The kind of person who fits.',
-      intro: 'A strong showreel gets you shortlisted. These qualities decide whether you enjoy working with us.',
-      qualities: [
-        {
-          icon: 'eye',
-          title: 'Detail-obsessed.',
-          body: 'You notice when a product looks slightly different from one shot to the next.',
-        },
-        {
-          icon: 'sparkles',
-          title: 'A sharp creative eye.',
-          body: 'You have a strong sense of visual aesthetics, composition and pacing.',
-        },
-        {
-          icon: 'wand',
-          title: 'Curious about AI.',
-          body: 'You enjoy trying new AI tools, and you learn them quickly.',
-        },
-        {
-          icon: 'target',
-          title: 'Takes ownership.',
-          body: 'You are hard-working and reliable, and you see every piece through to delivery.',
-        },
-      ],
-    },
-    niceToHave: [
-      'Basic 3D (Cinema 4D or Blender) for product references',
-      'Product photography and lighting, or camera, gimbal and green-screen experience',
-      'Motion tracking and rotoscoping, for example in Mocha',
-      'Sound design and AI voiceover tools, for example ElevenLabs',
-      'Experience creating content for healthcare, wellness or other regulated industries, and an understanding of patient privacy',
-    ],
-    apply: {
-      headline: 'Send us your CV and showreel.',
-      include: [
-        'Your CV',
-        'A link to your showreel or video portfolio (YouTube, Vimeo, Behance, Google Drive or Instagram)',
-        'For one video you made with AI tools: a short note on the steps and tools you used',
-        'Your earliest start date',
-      ],
-      steps: [
-        { title: 'Email us.', body: 'Send everything listed, with the role in the subject line.' },
-        {
-          title: 'We review.',
-          body: 'We read applications as they arrive. Applications without video work will not be considered.',
-        },
-        { title: 'Practical task.', body: 'Shortlisted candidates will be asked to complete a short practical task.' },
-      ],
-    },
-  },
+/** No role is open. Closed roles live in content/landing/careers-archive.ts. */
+export const roleDetails: Record<string, RoleDetail> = {};
+
+/** A role as listed in `landing.careers.roles` (content/landing/index.ts). */
+export type CareerRole = {
+  id: string;
+  tabLabel: string;
+  title: string;
+  summary: string;
+  youllWorkOn: readonly string[];
+  youllBring: readonly string[];
+  applySubject: string;
+  start: string;
+  /** ISO date (YYYY-MM-DD), close of business Pakistan time. */
+  applicationsClose: string;
+  applicationsNote: string;
 };
+
+/** A fact every role shares, shown in the strip on the landing page. */
+export type CareerFact = { label: string; value: string };

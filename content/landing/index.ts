@@ -8,6 +8,8 @@
  * and no client names and no salary anywhere on the page.
  */
 
+import type { CareerFact, CareerRole } from "./careers";
+
 export const landing = {
   /** Page-level metadata. The title is also the OG and JSON-LD headline. */
   meta: {
@@ -31,7 +33,7 @@ export const landing = {
     headlineHighlight: "found, chosen & trusted.",
     subheadline:
       "Rumiq helps US healthcare businesses reach more patients and families, with digital marketing and tech solutions that respect patient privacy.",
-    primaryCta: { label: "We're hiring", href: "#careers" },
+    primaryCta: { label: "Get in touch", href: "#contact" },
   },
 
   whatWeDo: {
@@ -160,71 +162,20 @@ export const landing = {
     ],
   },
 
+  /* No role is open. While `roles` is empty the section shows `closed`; when a
+     role is added the page switches to the role list. Closed roles, and the
+     copy used when roles were open, live in content/landing/careers-archive.ts. */
   careers: {
     eyebrow: "Careers",
-    headline: "Join us early. We're hiring.",
+    headline: "No open positions right now.",
     intro:
-      "Rumiq is a new company with real clients and real work from day one. We’re building a small, sharp team in Islamabad, and the people who join now will shape how we grow.",
-    /* The open role, from its job posting document. Closed roles live in
-       content/landing/careers-archive.ts. Salary is not published
-       here; the owner's rule is that it goes in the job ad or to shortlisted
-       candidates. Each role has its own closing date, start and application note. */
-    facts: [
-      { label: "Type", value: "Full-time, in person" },
-      {
-        label: "Location",
-        value: "Shared living and working space, Islamabad",
-      },
-      {
-        label: "Contract",
-        value: "1 year, with regular performance reviews",
-      },
-      {
-        label: "Hours",
-        value: "Pakistan business hours, with US hours when needed",
-      },
-      {
-        label: "Accommodation",
-        value:
-          "Free, in the shared living and working space, for the full contract",
-      },
-    ],
-    roles: [
-      {
-        id: "ai-video-producer",
-        tabLabel: "AI Video Producer & Motion Designer",
-        title: "AI Video Producer & Motion Designer",
-        summary:
-          "Take ideas from concept to finished cut with AI video tools and traditional craft, for social media, ads, LinkedIn, YouTube and presentations.",
-        youllWorkOn: [
-          "Produce reels, ads and videos for Instagram, Facebook, TikTok, LinkedIn and YouTube, plus longer videos for YouTube and presentations",
-          "Create AI avatar and presenter videos in HeyGen, from script to finished edit",
-          "Edit live-action footage of real people, such as interviews, testimonials and talking-head videos, using AI tools to clean up, enhance and speed up the edit",
-          "Record, edit and mix human voiceovers, or produce AI voiceovers when they suit the piece better",
-          "Create motion graphics, kinetic typography, logo animations and explainer videos",
-          "Run our full AI video pipeline, and keep improving it as new tools appear",
-          "Add music and sound design, and color-grade every video for a consistent brand look",
-          "Create supporting graphics with AI tools when a campaign needs them",
-          "Keep an organized library of reference images, prompts, templates and brand assets",
-          "Manage several projects at once and deliver on time",
-        ],
-        youllBring: [
-          "2–3 years in video editing and motion graphics, with a showreel that proves it",
-          "Strong skills in Adobe Premiere Pro (or DaVinci Resolve) and After Effects",
-          "Hands-on experience with at least one AI image tool and one AI video tool, such as Nano Banana, ChatGPT images, Midjourney, Kling, Runway, Veo or Higgsfield",
-          "Experience with AI avatar tools such as HeyGen, or the ability to learn them quickly",
-          "Experience editing live-action footage and working with human voiceovers",
-          "A good grasp of Photoshop for preparing reference images and fixing details",
-          "Storytelling ability: you know how to structure a 15–60 second video that holds attention",
-          "Good written and spoken English",
-        ],
-        applySubject: "AI Video Producer – [Your Name]",
-        start: "As soon as possible",
-        applicationsClose: "2026-11-20",
-        applicationsNote:
-          "Applications close 20 November 2026, close of business (Pakistan time). We review applications as they arrive, so apply early.",
-      },
-    ],
+      "Our team is in place for now, so we’re not hiring at the moment. Rumiq is a small company that’s growing, and when we open a role it will be posted here.",
+    closed: {
+      body: "If you’d like us to know about you in the meantime, you’re welcome to introduce yourself. We’ll keep it on file and be in touch if a suitable role opens.",
+      cta: { label: "Introduce yourself" },
+    },
+    facts: [] as readonly CareerFact[],
+    roles: [] as readonly CareerRole[],
   },
 
   contact: {

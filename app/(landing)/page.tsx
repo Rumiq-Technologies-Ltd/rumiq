@@ -8,9 +8,9 @@ import { landing } from "@/content/landing";
 import { MeasureFlow } from "@/components/landing/measure-flow";
 import { PrivacyFlow } from "@/components/landing/privacy-flow";
 import { PrinciplesPanels } from "@/components/landing/principles-panels";
+import { CareersRoles } from "@/components/landing/careers-roles";
 import { Commitments } from "@/components/landing/commitments";
 import { ComplianceReview } from "@/components/landing/compliance-review";
-import { CareersRoles } from "@/components/landing/careers-roles";
 import { landingJsonLd } from "@/lib/landing/structured-data";
 import { pageMetadata } from "@/lib/seo";
 
@@ -162,14 +162,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Careers */}
+      {/* Careers. Shows the closed notice while no role is open. */}
       <section
         id="careers"
         className="scroll-mt-20 border-b border-rule bg-paper-dark"
       >
         <div className="mx-auto max-w-content px-6 py-section-mobile lg:py-20 lg:pl-gutter">
-          <CareersRoles
-            header={
+          {(() => {
+            const header = (
               <SectionHeader
                 inverted
                 eyebrow={`${sectionNumber(4)} · ${landing.careers.eyebrow}`}
@@ -177,10 +177,38 @@ export default function LandingPage() {
                 standfirst={landing.careers.intro}
                 eyebrowClassName="text-[1.125rem]"
               />
+            );
+            if (landing.careers.roles.length > 0) {
+              return (
+                <CareersRoles
+                  header={header}
+                  roles={landing.careers.roles}
+                  facts={landing.careers.facts}
+                />
+              );
             }
-            roles={landing.careers.roles}
-            facts={landing.careers.facts}
-          />
+            return (
+              <>
+                <div className="lg:max-w-[52rem]">{header}</div>
+                <p className="mt-8 max-w-measure text-body-l text-paper/80">
+                  {landing.careers.closed.body}
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-6">
+                  <Button asChild size="lg" inverted>
+                    <a href={`mailto:${landing.careersEmail}`}>
+                      {landing.careers.closed.cta.label}
+                    </a>
+                  </Button>
+                  <a
+                    href={`mailto:${landing.careersEmail}`}
+                    className="text-body font-medium text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper"
+                  >
+                    → {landing.careersEmail}
+                  </a>
+                </div>
+              </>
+            );
+          })()}
         </div>
       </section>
 
