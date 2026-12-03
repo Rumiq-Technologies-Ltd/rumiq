@@ -40,8 +40,11 @@ const groupIcons: Record<string, LucideIcon> = {
  * changes height: the pin releases the moment the last step ends, with no dead
  * scroll. Native scroll throughout; nothing hijacks the wheel.
  *
+ * Short screens: if the panel doesn't fit, the header and cards tighten (compact
+ * mode, set via data-compact on the track) before the pin is given up on.
+ *
  * Fallback, by design: before the script has measured, without script, or on a
- * screen too short to hold the pinned panel, the header sits above a plain list
+ * screen too short to hold even the compact panel, the header sits above a plain list
  * with every card open. Shut cards are collapsed visually, not hidden from
  * assistive tech, so screen readers get every service in every mode.
  */
@@ -97,28 +100,42 @@ function ServiceStackDesktop({
         return;
       }
       const vh = window.innerHeight;
-
-      const bodies = bodyRefs.current.filter(Boolean) as HTMLDivElement[];
-      // Natural content heights. Service items lay out the same in every mode, so
-      // this holds whether the cards are currently open, shut or static.
-      const lists = bodies.map((b) => b.querySelector<HTMLElement>('[role=list]'));
-      const tallestBody = Math.max(...lists.map((l) => l?.offsetHeight ?? 0));
-      // Shut height = the cards without their bodies, built from the label bars and borders, which never change: a body caught
-      // mid-animation reports a height its card is clipping, so it can't be trusted.
-      const articles = Array.from(cards.children) as HTMLElement[];
-      const rowGap = parseFloat(getComputedStyle(cards).rowGap) || 0;
-      const shutCards =
-        articles.reduce((sum, a) => {
-          const style = getComputedStyle(a);
-          const borders = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
-          return sum + (a.querySelector('h3')?.getBoundingClientRect().height ?? 0) + borders;
-        }, 0) + rowGap * (articles.length - 1);
-      const gap = parseFloat(getComputedStyle(cards).marginTop) || 0;
-      const cardsHeight = Math.ceil(shutCards + tallestBody);
-      const panel = head.getBoundingClientRect().height + gap + cardsHeight;
       const room = vh - HEADER_HEIGHT - 24;
+      const track = trackRef.current;
+
+      // Sizes the panel in the current density (normal or compact).
+      const size = () => {
+        const bodies = bodyRefs.current.filter(Boolean) as HTMLDivElement[];
+        // Natural content heights. Service items lay out the same in every mode, so
+        // this holds whether the cards are currently open, shut or static.
+        const lists = bodies.map((b) => b.querySelector<HTMLElement>('[role=list]'));
+        const tallestBody = Math.max(...lists.map((l) => l?.offsetHeight ?? 0));
+        // Shut height = the cards without their bodies, built from the label bars and borders, which never change: a body caught
+        // mid-animation reports a height its card is clipping, so it can't be trusted.
+        const articles = Array.from(cards.children) as HTMLElement[];
+        const rowGap = parseFloat(getComputedStyle(cards).rowGap) || 0;
+        const shutCards =
+          articles.reduce((sum, a) => {
+            const style = getComputedStyle(a);
+            const borders = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+            return sum + (a.querySelector('h3')?.getBoundingClientRect().height ?? 0) + borders;
+          }, 0) + rowGap * (articles.length - 1);
+        const gap = parseFloat(getComputedStyle(cards).marginTop) || 0;
+        const cardsHeight = Math.ceil(shutCards + tallestBody);
+        return { cardsHeight, panel: head.getBoundingClientRect().height + gap + cardsHeight };
+      };
+
+      // Short screens: tighten the header and cards (compact) before giving up on the pinned layout.
+      // The attribute is set directly so both densities can be measured in one pass, without a render.
+      if (track) track.dataset.compact = 'false';
+      let { cardsHeight, panel } = size();
+      if (panel > room && track) {
+        track.dataset.compact = 'true';
+        ({ cardsHeight, panel } = size());
+      }
 
       if (panel > room) {
+        if (track) track.dataset.compact = 'false';
         layoutRef.current = null;
         setLayout(null);
         return;
@@ -248,15 +265,18 @@ function ServiceStackDesktop({
   const total = String(count).padStart(2, '0');
 
   return (
-    <div ref={trackRef} style={pinned ? { height: layout!.trackHeight } : undefined}>
+    <div ref={trackRef} className="group/stack" style={pinned ? { height: layout!.trackHeight } : undefined}>
       <div className={cn(pinned && 'sticky')} style={pinned ? { top: layout!.pinTop } : undefined}>
-        <div ref={headRef}>
+        <div
+          ref={headRef}
+          className="group-data-[compact=true]/stack:[&_h2]:!text-[1.75rem] group-data-[compact=true]/stack:[&_h2]:!leading-tight group-data-[compact=true]/stack:[&_h2]:!mt-2 group-data-[compact=true]/stack:[&_h2+div]:!mt-2 group-data-[compact=true]/stack:[&_h2+div]:!text-base"
+        >
           <SectionHeader eyebrow={eyebrow} headline={headline} standfirst={intro} headlineClassName="text-navy" eyebrowClassName="text-[1.125rem] font-medium text-teal" />
         </div>
 
         <div
           ref={cardsRef}
-          className="mt-8 grid content-start gap-2 sm:gap-3 lg:mt-10"
+          className="mt-8 grid content-start gap-2 sm:gap-3 lg:mt-10 group-data-[compact=true]/stack:!mt-4 group-data-[compact=true]/stack:!gap-2"
           style={pinned ? { height: layout!.cardsHeight } : undefined}
         >
           {groups.map((group, i) => {
@@ -282,7 +302,7 @@ function ServiceStackDesktop({
                   <LabelTag
                     {...(pinned ? { type: 'button' as const, onClick: () => goTo(i), 'aria-expanded': isOpen } : {})}
                     className={cn(
-                      'relative flex h-12 w-full items-center gap-3 px-4 text-left transition-colors duration-500 sm:px-7',
+                      'relative flex h-[3.25rem] w-full items-center gap-3 px-4 pb-1 text-left transition-colors duration-500 sm:px-7 group-data-[compact=true]/stack:h-11',
                       tone.strip,
                       tone.dark ? 'text-paper' : 'text-navy',
                       // Keyboard focus ring drawn inside the bar, softened so it does not read as a border on the
@@ -295,7 +315,7 @@ function ServiceStackDesktop({
                     {Icon ? (
                       <span
                         className={cn(
-                          'inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500',
+                          'inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500 group-data-[compact=true]/stack:size-7',
                           tone.dark ? 'bg-paper text-navy' : 'bg-navy text-paper',
                         )}
                       >
@@ -354,14 +374,14 @@ function ServiceStackDesktop({
                           role="listitem"
                           key={service.label}
                           className={cn(
-                            'relative px-4 py-3 sm:px-7 sm:py-3 md:row-span-2 md:grid md:grid-rows-subgrid md:py-3',
+                            'relative px-4 py-3 sm:px-7 sm:py-3 md:row-span-2 md:grid md:grid-rows-subgrid md:py-3 group-data-[compact=true]/stack:!py-2',
                             // A short navy line between the services, set in from the top and bottom
                             // instead of running the full height of the card.
                             index > 0 && "before:absolute before:bottom-5 before:left-0 before:top-5 before:w-px before:bg-navy/25 before:content-['']",
                           )}
                         >
                           <h4 className="text-body-l font-semibold text-navy sm:text-h3 md:self-center">{service.label}</h4>
-                          <p className="mt-1.5 text-caption text-muted sm:mt-2">{service.body}</p>
+                          <p className="mt-1.5 text-caption text-muted sm:mt-2 group-data-[compact=true]/stack:!mt-1">{service.body}</p>
                         </div>
                       ))}
                     </div>
